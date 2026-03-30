@@ -1,7 +1,11 @@
 #include <stdio.h>
 
 int main() {
-    int inicio, fin, incremento;
+
+    int inicio;
+    int fin;
+    int incremento;
+    int i;
 
     printf("Ingrese el numero inicial: ");
     scanf("%d", &inicio);
@@ -12,8 +16,21 @@ int main() {
     printf("Ingrese el incremento: ");
     scanf("%d", &incremento);
 
-    for(int i = inicio; i <= fin; i += incremento) {
-        printf("%d\n", i);
+    if(incremento == 0){
+        printf("El incremento no puede ser cero\n");
+        return 0;
+    }
+
+    printf("Numeros desde %d hasta %d:\n", inicio, fin);
+
+    if(inicio < fin){
+        for(i = inicio; i <= fin; i = i + incremento){
+            printf("%d\n", i);
+        }
+    }else{
+        for(i = inicio; i >= fin; i = i + incremento){
+            printf("%d\n", i);
+        }
     }
 
     return 0;
